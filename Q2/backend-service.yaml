@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  selector:
+    app: backend-deployment
+  ports:
+    - protocol: TCP
+      port: 6868 # The port the service itself will expose
+      targetPort: 30300
+  type: ClusterIP # Explicitly defines the sevice type as clusterIP

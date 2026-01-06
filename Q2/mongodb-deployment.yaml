@@ -1,0 +1,34 @@
+# mongo-secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongodb-secret
+type: Opaque
+data:
+  mongo-root-username: <paste_your_encoded_username_here>
+  mongo-root-password: <paste_your_encoded_password_here>
+
+# mongo-pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongodb-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi # Request a specific storage size
+
+# mongo-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service
+spec:
+  selector:
+    app: mongodb # Must match the label in the Deployment template
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017 # Must match the containerPort
